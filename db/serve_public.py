@@ -13,6 +13,7 @@ Environment: PORT (default 8080), BETWEEN_PUBLIC_DIR (the packaged release), BET
 BETWEEN_DATA_DIR (folder of palmtree.sqlite), BETWEEN_RELEASE_PORT (where deploy/server.mjs listens, default 8081).
 """
 import gzip
+import hashlib
 import http.client
 import json
 import mimetypes
@@ -333,7 +334,9 @@ class Handler(BaseHTTPRequestHandler):
             if not url.endswith("/"):
                 return self.redirect(f"/{base}/?" + urlsplit(self.path).query)
             scripts = sorted(f for f in files if f.endswith(".js")) + sorted(f for f in SHARED if f.endswith(".js"))
-            return self.file(page / "index.html", ", ".join(f"</{base}/{f}>; rel=modulepreload" for f in scripts))
+            links = [f"</{base}/{f}>; rel=modulepreload" for f in scripts]
+            links += [f"</{base}/{f}>; rel=preload; as=style" for f in sorted(files) if f.endswith(".css")]
+            return self.file(page / "index.html", ", ".join(links))
         rel = "/".join(parts)
         if parts[0] == "api":
             try:
@@ -366,9 +369,9 @@ class Handler(BaseHTTPRequestHandler):
                     _api_cache.clear()
                 body = (company_data(key[2], archive) if parts == ["data"] else
                         json.dumps(access_data(key[2]), ensure_ascii=False)).encode()
-                _api_cache[key] = (body, gzip.compress(body, 6))
-            body, packed = _api_cache[key]
-            return self.send(200, body, "application/json; charset=utf-8", packed)
+                _api_cache[key] = (body, gzip.compress(body, 6), f'W/"{hashlib.sha256(body).hexdigest()[:24]}"')
+            body, packed, tag = _api_cache[key]
+            return self.send(200, body, "application/json; charset=utf-8", packed, tag)
         if parts == ["exports"]:
             return self.json(200, {})
         self.json(404, {"error": "No such endpoint"})

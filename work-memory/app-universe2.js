@@ -203,6 +203,21 @@ function bind() {
     chip.hidden = false;
   }
   $('galleryView').onclick = () => {pause();showGallery(true);};
+  // Tasks and the team pages are separate pages, opened in a frame on the first click. Once this page has settled, their
+  // files and data are fetched into the browser's cache, so that click does not wait for the network. The server lists
+  // each page's scripts in the Link header of the page; a server that sends no such header is simply not warmed.
+  const warm = async (page, data) => {
+    try {
+      const res = await fetch(page, { method: 'HEAD' });
+      const urls = [...(res.headers.get('Link') || '').matchAll(/<([^>]+)>;\s*rel=(?:modulepreload|preload)/g)].map((m) => m[1]);
+      if (urls.length) await Promise.all([...urls, data].map((url) => fetch(url).then((r) => r.arrayBuffer()).catch(() => {})));
+    } catch {/* the pages still load when opened */}
+  };
+  setTimeout(async () => {
+    const day = DATA.snapshots[state.dayIndex].date,me = encodeURIComponent(PERSONA_ID);
+    await warm(`/company/?view=tools&only=1&embed=1&lang=en&me=${me}`, `/company/api/data?day=${day}`);
+    if (!$('companyView').hidden) await warm(`/archive/?embed=1&lang=en&me=${me}`, `/archive/api/data?day=${DATA.snapshots.at(-1).date}`);
+  }, 2500);
   $('memoryView').hidden = PERSONA_ID !== 'grace';
   $('memoryView').onclick = () => {pause();showMemory(true);};
   window.addEventListener('message', (e) => {if (e.origin !== location.origin) return;if (e.data?.type === 'between-memory-back') showMemory(false);if (e.data?.type === 'between-company-back') showCompany(false);});
