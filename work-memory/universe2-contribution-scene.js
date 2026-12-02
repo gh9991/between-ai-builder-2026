@@ -27,6 +27,13 @@ export function createContributionGalaxy({ scene, labels, onOpen, anisotropy = 1
   label.textContent = 'My Contributions';label.setAttribute('aria-label', 'My Contributions · open my work record');
   label.setAttribute('aria-haspopup', 'dialog');label.hidden = true;label.onclick = onOpen;labels.append(label);
   const projected = new THREE.Vector3(),local = new THREE.Vector3();
+  // A stream of light from the galaxy down to me at my desk: what I do flows up into my contributions.
+  const BEAM = 70,beamTop = new THREE.Vector3(...GALAXY_POSITION),beamFoot = new THREE.Vector3(0, 1.45, 0),beamSeed = Array.from({ length: BEAM }, () => Math.random());
+  const beamDot = (() => {const c = document.createElement('canvas');c.width = c.height = 32;const x = c.getContext('2d'),g = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+    g.addColorStop(0, 'rgba(255,255,255,1)');g.addColorStop(.4, 'rgba(255,255,255,.5)');g.addColorStop(1, 'rgba(255,255,255,0)');x.fillStyle = g;x.fillRect(0, 0, 32, 32);return new THREE.CanvasTexture(c);})();
+  const beam = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(BEAM * 3), 3)),
+    new THREE.PointsMaterial({ color: 0xd9ccff, map: beamDot, size: .12, transparent: true, opacity: .85, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false }));
+  beam.visible = false;scene.add(beam);
   group.updateWorldMatrix(true, false);
   const rim = Array.from({ length: 24 }, (_, i) => {
     const a = i * Math.PI / 12;
@@ -40,7 +47,11 @@ export function createContributionGalaxy({ scene, labels, onOpen, anisotropy = 1
       { top: topInset + 40, left: 100, right: 100, bottom: 20 });
     },
     frame(camera, width, height, visible) {
-      group.visible = visible;label.hidden = true;if (!visible) return;
+      group.visible = visible;beam.visible = visible;label.hidden = true;if (!visible) return;
+      {const p = beam.geometry.attributes.position,t0 = performance.now() / 1000;
+        for (let i = 0; i < BEAM; i++) {const t = (beamSeed[i] + t0 * .12) % 1,w = Math.sin(t * Math.PI) * .12;
+          p.setXYZ(i, beamFoot.x + (beamTop.x - beamFoot.x) * t + Math.sin(i * 7.1 + t0) * w, beamFoot.y + (beamTop.y - beamFoot.y) * t, beamFoot.z + (beamTop.z - beamFoot.z) * t + Math.cos(i * 5.3 + t0) * w);}
+        p.needsUpdate = true;}
       tick(performance.now() / 1000);nebula.rotation.x = 0; // turns slowly; the scene camera already shows its depth, so no rocking here
       group.updateWorldMatrix(true, true);
       let top = Infinity,cx = 0;let valid = false;

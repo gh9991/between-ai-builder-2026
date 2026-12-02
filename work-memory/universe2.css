@@ -114,6 +114,7 @@ body:not(.universe){padding-top:40px}
 .view-switch a{padding:9px 19px;border-radius:24px;font-size:12px;color:inherit;text-decoration:none}.view-switch a:hover{color:#729178}
 body.universe .view-switch a{color:#97A3BA}
 #timelineFrame{position:fixed;left:0;right:0;top:124px;width:100%;height:calc(100dvh - 124px);border:0;z-index:25;background:#F5F1E8}
+#toolFrame{position:fixed;left:0;right:0;top:124px;width:100%;height:calc(100dvh - 124px);border:0;z-index:25;background:#04060d}
 
 /* Ended work stays available in the sidebar without crowding the active project rail. */
 .ended-projects{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
@@ -325,9 +326,16 @@ body.universe > header .scenario-switch{margin-left:auto}
 @media(max-width:760px){body.universe > header{padding:0 10px;gap:8px}}
 
 /* Relationship layouts share the top row on spacious screens. */
-body.universe > header .uv-modes{top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}
-@media(max-width:1280px){
-  body.universe > header .uv-modes{top:72px;transform:translateX(-50%)}
+/* The switch sits in the free space between the navigation and the controls on the right, so it cannot cover either;
+   where the row is too short for all three it drops below the bar. */
+body.universe > header .uv-modes{position:static;transform:none;order:1;margin:0 auto;flex-shrink:0;white-space:nowrap}
+body.universe > header .header-right{order:2}
+body.universe > header:has(.uv-modes:not([hidden])) .header-right{margin-left:0}
+/* Narrower windows: the practice name folds to its mark first, so the view switch can stay in the bar. */
+@media(max-width:1480px){body.universe > header:has(.uv-modes:not([hidden])) .practice-mark>span{display:none}}
+@media(max-width:1370px){
+  body.universe > header .uv-modes{position:absolute;left:50%;top:72px;transform:translateX(-50%);margin:0}
+  body.universe > header:has(.uv-modes:not([hidden])) .header-right{margin-left:auto}
 }
 body.universe > header .uv-modes[hidden]{display:none}
 
@@ -360,6 +368,7 @@ body.universe .date-row #dateInput[hidden]{display:none}
 .uv2-desk-person small{font-size:10px;color:#ffd08a;background:#0d1322db;border-radius:5px;padding:2px 5px;white-space:nowrap}
 .uv2-desk-person-badge{position:absolute;top:0;right:46px;display:grid;place-items:center;width:24px;height:28px;border-radius:9px 9px 9px 3px;background:#ffd08a;color:#35210b;font:800 22px/1 sans-serif;box-shadow:0 0 18px #ffb84c55}
 .uv2-desk-person.waiting .uv2-desk-person-badge{background:#9cb5dc;color:#17273d;font-size:20px;box-shadow:none}
+.uv2-desk-person-badge.also{right:18px;background:#9cb5dc;color:#17273d;font-size:20px;box-shadow:none}.uv2-desk-person-badge.also[hidden]{display:none}
 .uv2-desk-person.waiting small{color:#b4c7e4}.uv2-desk-person.waiting b{border-color:#9cb5dc66}
 .uv2-desk-person:hover b,.uv2-desk-person.selected b{border-color:#ffe4b4;background:#343040}
 .uv2-desk-person:focus-visible{outline:2px solid #ffd08a;outline-offset:3px;border-radius:12px}
@@ -374,11 +383,12 @@ body.universe .date-row #dateInput[hidden]{display:none}
 .uv-desk .rec.desk-task.waiting{border-left-color:#a8caff80}
 .uv-desk .rec.desk-task.overdue{border-left-color:#ff9d94}
 .uv-desk .desk-task-meta{margin-top:4px}
+.uv-desk .desk-tool-link{display:block;margin:4px 0 8px auto;padding:3px 9px;border-radius:999px;border:1px solid #ffd08a55;color:#ffd08a;font-size:11px;background:none;cursor:pointer}.uv-desk .desk-tool-link:hover{background:#ffd08a1f}
 .uv-desk .desk-task-status{display:inline-block;font-size:11px;font-weight:500;line-height:1.5;margin-top:6px;padding:2px 7px;border-radius:5px;background:#ffd08a12}
 .uv-desk .desk-task-status.waiting{background:#a8caff14}
 .uv-desk .desk-task-status.overdue{color:#ff9d94;background:#ff9d9414}
 .uv2-desk-person small{display:flex;flex-direction:column;align-items:center;gap:3px;max-width:190px;text-align:center;white-space:normal}
-.uv2-desk-person small span{white-space:nowrap}
+.uv2-desk-person small{background:none;padding:0}.uv2-desk-person small span{white-space:nowrap;font-size:11px;padding:2px 10px;border-radius:7px;background:#0d1322e6;border:1px solid #ffd08a40}.uv2-desk-person small .desk-summary-waiting{border-color:#a8caff55}.uv2-desk-person small .desk-summary-overdue{border-color:#ff9d9466}
 .desk-summary-overdue{color:#ff9d94}
 
 /* Desk details open only after choosing a person or desk entry. */
@@ -647,7 +657,7 @@ body.uv2-gallery-open #universe .uv-names,body.uv2-gallery-open .uv2-details-tog
   background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#0d1424) 0%,#0e1526 55%,#0b1120 100%);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);
   box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
 .g-card:hover,.g-card:focus-visible{transform:translateY(-4px);border-color:var(--c);box-shadow:0 16px 36px rgba(0,0,0,.45),0 0 24px color-mix(in srgb,var(--c) 30%,transparent)}
-.g-card.past{filter:saturate(.45);opacity:.78}
+.g-card.proj.past{filter:saturate(.45);opacity:.78}
 .g-fig{position:relative;height:176px;padding:12px 0 10px;box-sizing:border-box;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--c) 38%,transparent) 0%,transparent 62%)}
 .g-fig img{height:100%;width:100%;object-fit:contain;object-position:center bottom;opacity:0;transition:opacity .3s}
 .g-fig img.in{opacity:1}
@@ -692,3 +702,30 @@ body.uv2-contribution-open #universe .uv-names,body.uv2-contribution-open .uv2-d
 .practice-mark>span{display:flex;flex-direction:column;font:700 11.5px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .practice-mark small{font-weight:500;font-size:9px;letter-spacing:.14em;color:#97a3ba;margin-top:2px}
 @media(max-width:860px){.practice-mark>span{display:none}.practice-mark{padding-left:8px}}
+/* LLM Wiki: the entry to the memory page, at the right of the top bar */
+#memoryView{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:0;border-radius:999px;background:rgba(255,208,138,.10);color:#ffd08a;font:inherit;cursor:pointer;white-space:nowrap}
+#memoryView:hover{background:rgba(255,208,138,.18)}
+#memoryView:focus,#memoryView:focus-visible{outline:none;box-shadow:none}
+#memoryView.active{background:#ffd08a;color:#35210b}
+#memoryView[hidden]{display:none}
+#companyView{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border:0;border-radius:999px;background:rgba(255,255,255,.08);color:#EEF2FA;font:inherit;cursor:pointer;white-space:nowrap}
+#companyView:hover{background:rgba(255,255,255,.14)}
+#companyView[hidden]{display:none}
+#accountChip{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;background:rgba(255,255,255,.06);color:#EEF2FA;text-decoration:none;white-space:nowrap}
+#accountChip:hover{background:rgba(255,255,255,.14)}
+#accountChip i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,208,138,.16);color:#ffd08a;font:600 10.5px/1 ui-monospace,Menlo,monospace;font-style:normal;letter-spacing:.03em}
+#accountChip[hidden]{display:none}
+body.uv2-covered > :not(#memoryFrame):not(#companyFrame){visibility:hidden!important}
+
+/* My Desk in the constellation look: buttons with an icon and a chevron, Today's work in gold; rows end in a chevron to Tasks */
+.uv-deskbtn{justify-content:space-between;min-width:236px;padding:12px 18px 12px 16px;gap:12px;font-size:16px;font-weight:500;border-radius:999px;border-color:rgba(255,255,255,.28);background:linear-gradient(140deg,rgba(40,44,70,.78),rgba(14,18,34,.86));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.uv-deskbtn span{margin-right:auto}.uv-deskbtn .uv-ic{width:22px;height:22px;flex:none}.uv-deskbtn .uv-ic:last-child{width:16px;height:16px;opacity:.75}
+.uv-deskbtn:hover{background:linear-gradient(140deg,rgba(60,64,96,.85),rgba(24,28,48,.9));color:#fff;border-color:rgba(255,255,255,.5)}
+.uv-deskbtn.primary,.uv-deskbtn.primary:hover,.uv-deskbtn.on{background:linear-gradient(180deg,#FFE7BC,#E9B76C);color:#2a1a05;border-color:#FFE2B0;box-shadow:0 0 26px rgba(255,200,120,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.uv-desk{border:1px solid rgba(255,208,138,.32);border-radius:22px;background:linear-gradient(150deg,rgba(38,40,64,.82),rgba(12,16,30,.9));box-shadow:0 0 44px rgba(255,190,110,.12),inset 0 1px 0 rgba(255,255,255,.1)}
+.uv-desk .rm-tile{border:1px solid rgba(255,255,255,.14);background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border-radius:14px;padding:12px}
+.uv-desk .rm-tile b{font-size:26px}
+.uv-desk ul.rm li{position:relative}
+.uv-desk ul.rm .rm-row{padding-right:34px}
+.uv-desk .desk-tool-link{position:absolute;right:2px;top:50%;transform:translateY(-50%);margin:0;width:24px;height:24px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);color:var(--uv-ink)}
+.uv-desk .desk-tool-link .uv-ic{width:14px;height:14px}

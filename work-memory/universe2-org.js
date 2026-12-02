@@ -52,8 +52,8 @@ export function organizationLayout(people, organisations, ids, viewerId, homeOrg
     (membership[key] ||= []).push(id);
     personColors[id] = placement?.color || '#86b6ff';
   }
-  // Project visibility is independent of whether any of its people are currently shown.
-  const clusters = displayedProjects.slice().sort((a, b) => Number(b.active) - Number(a.active));
+  // A project gets a cluster only when it has an outside person to show; one with none would be an empty sphere.
+  const clusters = displayedProjects.filter((p) => membership[p.id]?.length).sort((a, b) => Number(b.active) - Number(a.active));
   if (membership.unassigned) clusters.push({ id: 'unassigned', name: 'Other outside contacts', status: 'Their project is not shown, or there are no project records yet', color: '#86b6ff' });
   const columns = clusters.length > 6 ? 4 : Math.min(2, clusters.length);
   let top = 22;

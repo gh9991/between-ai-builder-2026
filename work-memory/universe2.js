@@ -184,7 +184,7 @@ export const STYLES = [
   legend: `<h4>Legend</h4><span><i style="background:var(--uv-me)"></i>Me, at the centre</span><span><i style="background:var(--uv-line)"></i>My managers</span><span><i style="background:var(--uv-team)"></i>My team</span><span><i class="ring" style="color:var(--uv-dept)"></i>Other teams</span><span><i style="background:var(--uv-ext)"></i>Outside organisations</span><span><i style="background:var(--uv-auth)"></i>Approving bodies</span><span><i style="background:var(--uv-ai)"></i>AI assistants</span><p>People stay where you drag them. In the automatic layout, the closer someone is to me, the more we work together. The brighter a line, the more those two people work together.</p>` },
 { id: 'org', label: 'Org chart', meta: 'Inside the organisation, people follow the reporting lines; outside people gather by project. Click a project to open its space, or a person to see shared work.', theme: 'dark',
   layout: (id) => V(...(orgLayout.positions[id] || [0, 0, 0])),
-  legend: `<h4>Org chart</h4><span><i style="background:var(--uv-line)"></i>Gold lines: known direct reporting lines</span><span><i style="background:var(--uv-ext)"></i>Coloured clusters: outside people on a project</span><p>Inside the organisation, people follow the reporting lines. Someone on several projects sits beside the one we work on most now; +N beside a name means N more projects. Show past people to bring in contacts from past projects.</p>` },
+  legend: `<h4>Org chart</h4><span><i style="background:var(--uv-line)"></i>Gold lines: known direct reporting lines</span><span><i style="background:var(--uv-ext)"></i>Coloured clusters: outside people on a project</span><p>Inside the organisation, people follow the reporting lines. Someone on several projects sits beside the one we work on most now; +N beside a name means N more projects. Show past projects and people to bring in past projects and the contacts from them.</p>` },
 ...CODEX_STYLES];
 
 export const findStyle = (id) => STYLES.find((s) => s.id === id);
@@ -204,6 +204,8 @@ let automaticPositions = null,layoutDate = null,peopleTransition = null;
 let floatingItems = [],floatingPage = 0,floatingPageSize = 4;
 let projectLayer, orgLayout, orgLines, orgFrames, orgClouds, deskCompanions, contributionGalaxy;
 let deskPerson = null,deskPeople = [],deskPanelOpen = false;
+// How far the desk scene is slid left (world units along the screen) so my buttons fit between my ring and the Today panel.
+let deskShift = 0,deskShiftWant = 0;
 function openDeskPerson(id) {deskPerson = id;deskEntry = 'person';deskPanelOpen = true;renderDesk();}
 const orgHeadings = new Map();
 let attention = {};
@@ -362,9 +364,9 @@ function buildDom(root) {
     reset.classList.add('uv-glass');
     controls.append(reset, dom.remBtn);
   }
-  dom.deskBtns = [['today', 'Today’s work', V(0, 1.45, -.75)], ['notebook', 'Work notes', V(-.45, .85, -.4)], ['projects', 'Shared projects', V(.45, .85, -.4)], ['network', 'Open my connections', V(0, .05, 1.25)]].map(([entry, text, pos]) => {
-    const b = el('button', 'uv-deskbtn', text);
-    if (entry === 'network') b.innerHTML = icon('network') + `<span>${text}</span>`;
+  dom.deskBtns = [['today', 'Today’s work', V(0, 1.45, -.75)], ['notebook', 'Work notes', V(-.45, .85, -.4)], ['projects', 'Shared projects', V(.45, .85, -.4)]].map(([entry, text, pos]) => {
+    const b = el('button', 'uv-deskbtn' + (entry === 'today' ? ' primary' : ''), text);
+    b.innerHTML = icon({ today: 'check', notebook: 'notes', projects: 'layers', network: 'network' }[entry]) + `<span>${text}</span>` + icon('chevron');
     b.onclick = () => {
       if (entry === 'network') {
         actions.setView?.('network');
@@ -420,13 +422,13 @@ function setLayoutMode(next) {
     b.setAttribute('aria-pressed', String(b.dataset.m === mode));
   });
   const projects = mode === 'projects';
-  dom.legend.innerHTML = projects ? '<h4>Project sky</h4><span><i style="background:#ffd08a"></i>Me, at the centre · my projects around me</span><p>Current projects are shown by default. Tick “Show past projects” to see every project up to the selected date; their status changes over time.</p>' : ((mode === 'org' && ORG ? ORG : S).legend || '') + attentionLegend;
+  dom.legend.innerHTML = projects ? '<h4>Project sky</h4><span><i style="background:#ffd08a"></i>Me, at the centre · my projects around me</span><p>Current projects are shown by default. Tick “Show past projects and people” to see every project up to the selected date; their status changes over time.</p>' : ((mode === 'org' && ORG ? ORG : S).legend || '') + attentionLegend;
   if (!projects) renderLegend();
   dom.rem.hidden = true;dom.remBtn.setAttribute('aria-expanded', 'false');
   dom.remBtn.hidden = projects;
   dom.canvas.setAttribute('aria-label', projects ? '3D project sky: my projects around me; click a project for details' : '3D map of people: drag people around, click someone to see everything between you');
   dom.canvas.parentElement.querySelector('.uv-hint').textContent = projects ? 'Drag to rotate · Shift-drag to pan · scroll to zoom · click a project for details' : 'Drag people to pin them · drag to rotate · Shift-drag to pan · scroll to zoom · click someone to see your work together';
-  document.getElementById('uv2HistoryLabel').textContent = 'Show past projects';
+  document.getElementById('uv2HistoryLabel').textContent = 'Show past projects and people';
 }
 function renderLegend() {
   if (!dom.legend || mode === 'projects') return;
@@ -527,7 +529,6 @@ function select(id, useCluster = true) {
         <ul>${ins.pts.map(([t, txt]) => `<li><i style="color:${ICOL[t]}">${ICON[t]}</i><span>${txt}</span></li>`).join('') || '<li><i></i><span>No summary yet.</span></li>'}</ul>
         ${ins.sug ? `<div class="sug"><b>Suggestion · </b>${ins.sug}</div>` : ''}
         <div class="acts">${ins.acts.map(([t, rid], i) => `<button class="${i ? '' : 'primary'}" data-rid="${rid}">${esc(t)}</button>`).join('')}</div>
-        <small class="note">Put together by simple rules from the fictional archive.</small>
       </details>
     </div>`;
   dom.insight.hidden = false;dom.rem.hidden = true;
@@ -668,7 +669,7 @@ function frame(now) {
   const projectFocus = projectLayer?.focus();
   const w = dom.canvas.clientWidth,h = dom.canvas.clientHeight,aspect = w / Math.max(1, h);
   if (view === 'desk') lookGoal.set(...(deskPeople.length ? [.5, .7, -1.4] : [0, .9, 0]));else if (mode === 'org') lookGoal.set(...orgLayout.center);else if (showEco) lookGoal.copy(ecoG.position);else if (projectFocus) lookGoal.copy(projectFocus);else lookGoal.set(0, .4, 0);
-  let deskDistance = deskPeople.length ? 11.6 : 6.2;
+  let deskDistance = deskPeople.length ? 10.2 : 6.2;
   if (view === 'desk' && contributionVisible() && contributionGalaxy) {
     const canvasTop = dom.canvas.getBoundingClientRect().top;
     const headerBottom = document.querySelector('body > header')?.getBoundingClientRect().bottom || 0;
@@ -678,11 +679,15 @@ function frame(now) {
   }
   lookGoal.add(panOffset);
   const orgDistance = orgLayout ? Math.max(orgLayout.height / .63, orgLayout.width / (aspect * .88)) / (2 * Math.tan(24 * Math.PI / 180)) : 50;
-  const d = (view === 'desk' ? deskDistance : mode === 'org' ? orgDistance : showEco || projectFocus ? 15.5 : S.camera?.dist ? S.camera.dist(ext) : Math.max(9, ext * 2.1 + 4)) * zoom * (mode === 'projects' && view === 'network' && !projectFocus ? 1.18 : 1) * (aspect < 1 ? 1.4 : 1);
+  // With the wide ring of many projects, stand closer so the project labels sit apart instead of on top of each other.
+  const manyProjects = (projectLayer?.radius() || 0) >= 16;
+  const d = (view === 'desk' ? deskDistance : mode === 'org' ? orgDistance : showEco || projectFocus ? 15.5 : S.camera?.dist ? S.camera.dist(ext) : Math.max(9, ext * 2.1 + 4)) * zoom * (mode === 'projects' && view === 'network' && !projectFocus ? manyProjects ? .72 : 1.18 : 1) * (aspect < 1 ? 1.4 : 1);
   // Keep the user-selected pitch after dragging; desk defaults apply only on entry or Reset view.
   const k = reduced || entering ? 1 : 1 - Math.exp(-dt * 2.2);dist += (d - dist) * k;look.lerp(lookGoal, k);
   const orbit = orbitFrame(theta, phi);
-  positionOrbitCamera(cam, orbit, dist, look);
+  deskShift += ((view === 'desk' ? deskShiftWant : 0) - deskShift) * (reduced ? 1 : 1 - Math.exp(-dt * 6));
+  // a pure sideways slide of camera and target together: nothing grows or shrinks
+  positionOrbitCamera(cam, orbit, dist, deskShift > .001 ? look.clone().addScaledVector(V(1, 0, 0).applyQuaternion(cam.quaternion), deskShift) : look);
   deskCompanions?.frame(cam, w, h, view === 'desk');
   {const sky = view === 'desk' && !light(); // on the desk, Grace sits in the contribution nebula's violet light
     meGlow.material.color.set(sky ? 0xA996FF : 0xFFC977);meCore.material.color.set(sky ? 0xE8E2FF : 0xFFE7BF);}
@@ -707,12 +712,25 @@ function frame(now) {
     badge.style.left = (pv.x * .5 + .5) * w + 'px';
     badge.style.top = (-pv.y * .5 + .5) * h + 'px';
   }
+  // Beside my ring: the buttons start just right of where the ring ends on screen, so they keep clear of it on any
+  // screen size (the ring shrinks with the window; a fixed pixel offset would run into it on a laptop).
+  const ringRight = view === 'desk' && deskPeople.length ? (pv.copy(N.me.p).addScaledVector(V(1, 0, 0).applyQuaternion(cam.quaternion), 1.32).project(cam).x * .5 + .5) * w : 0;
+  // If the buttons do not fit between my ring and the open Today panel, slide the scene left by what is missing.
+  {const panel = view === 'desk' && deskPeople.length && deskPanelOpen && !dom.desk.hidden ? dom.desk.getBoundingClientRect() : null;
+    const widest = Math.max(0, ...dom.deskBtns.map((B) => B.b.offsetWidth));
+    const missing = panel ? ringRight + 14 + widest + 16 - (panel.left - dom.canvas.getBoundingClientRect().left) : -Infinity;
+    deskShiftWant = Math.max(0, deskShift + missing * 2 * dist * Math.tan(cam.fov * Math.PI / 360) / Math.max(1, h));}
   for (const B of dom.deskBtns) {
     if (view !== 'desk') {B.b.style.display = 'none';continue;}
     pv.copy(deskPeople.length ? N.me.p : B.pos).project(cam);
-    const offset = deskPeople.length ? { today: [120, -120], notebook: [120, -76], projects: [120, -32], network: [10, 55] }[B.entry] : [0, 0];
+    const offset = deskPeople.length ? { today: [0, -110], notebook: [0, -44], projects: [0, 22], network: [0, 118] }[B.entry] : [0, 0];
     B.b.style.display = pv.z > 1 ? 'none' : '';
-    B.b.style.left = (pv.x * .5 + .5) * w + offset[0] + 'px';
+    // Keep my buttons clear of the Today panel: they stay on screen whether it is open or not.
+    const panelLeft = deskPanelOpen && !dom.desk.hidden ? dom.desk.getBoundingClientRect().left - dom.canvas.getBoundingClientRect().left : Infinity;
+    const x = deskPeople.length ? ringRight + 14 + B.b.offsetWidth / 2 : (pv.x * .5 + .5) * w;
+    B.b.style.left = Math.min(x, panelLeft - 16 - B.b.offsetWidth / 2) + 'px';
+    // Gold marks the open one; with the panel closed, Today's work.
+    B.b.classList.toggle('primary', B.entry === 'today' && !deskPanelOpen);
     B.b.style.top = (-pv.y * .5 + .5) * h + offset[1] + 'px';
     B.b.classList.toggle('on', deskPanelOpen && B.entry === deskEntry);
   }
@@ -809,7 +827,7 @@ export function focusPerson(id) {
   if (!mounted || !N[id]) return;
   if (view !== 'network') actions.setView?.('network');
   if (!M.ids.includes(id) && historicalPeople.has(id)) {
-    const box = document.getElementById('uv2PeopleHistory');
+    const box = document.getElementById('uv2FullHistory');
     if (box && !box.checked) {box.checked = true;box.dispatchEvent(new Event('change'));}
   }
   select(id, false);
@@ -924,6 +942,8 @@ export function setUniverseView(v) {
   if (view === 'network') setLayoutMode(mode);
   updateDetailsVisibility();
 }
+// The link from a task on the desk to the same task in Tasks (only where that page is served, see showTool in app-universe2.js).
+const toolLink = (id) => id && actions.openTool ? `<button class="desk-tool-link" data-tool-task="${esc(id)}" aria-label="Open in Tasks" title="Open in Tasks">${icon('chevron')}</button>` : '';
 function renderDesk() {
   dom.desk.hidden = view !== 'desk' || !deskPanelOpen;
   const desk = state.snapshot.desk,nameOf = (id) => people[id]?.name || id;
@@ -934,14 +954,15 @@ function renderDesk() {
   let body = '';
   if (deskEntry === 'person') {
     const row = deskPeople.find((p) => p.id === deskPerson);
-    const list = (items, title, tone) => `<h4 class="desk-status-heading ${tone}">${title}<span class="desk-status-count">${items.length}</span></h4><ul>${items.map((item) => `<li><button class="rec desk-task ${tone}${item.overdue ? ' overdue' : ''}" data-rid="${esc(item.recordId)}"><b>${esc(item.text)}</b><span class="desk-task-meta">${esc(short[item.projectId] || '')}${item.dueDate ? ' · due ' + esc(dayText(item.dueDate)) : ''}</span><span class="desk-task-status ${item.overdue ? 'overdue' : tone}">${esc(item.label)}</span></button></li>`).join('') || '<li><span>Nothing here</span></li>'}</ul>`;
+    // A task (not a question or feedback) can be opened in Tasks, where it is confirmed, updated or answered.
+    const list = (items, title, tone) => `<h4 class="desk-status-heading ${tone}">${title}<span class="desk-status-count">${items.length}</span></h4><ul>${items.map((item) => `<li><button class="rec desk-task ${tone}${item.overdue ? ' overdue' : ''}" data-rid="${esc(item.recordId)}"><b>${esc(item.text)}</b><span class="desk-task-meta">${esc(short[item.projectId] || '')}${item.dueDate ? ' · due ' + esc(dayText(item.dueDate)) : ''}</span><span class="desk-task-status ${item.overdue ? 'overdue' : tone}">${esc(item.label)}</span></button>${toolLink(item.taskId)}</li>`).join('') || '<li><span>Nothing here</span></li>'}</ul>`;
     body = `<h3>${esc(nameOf(row.id))}</h3><p class="sub">${esc(fullDate(state.snapshot.date))}</p>` + list(row.mine, '! My action items', 'mine') + list(row.waiting, '◷ Awaiting them', 'waiting');
   } else if (deskEntry === 'today') {
     // Reminders-style: round tick circles, a due tag (red when late, Today / Tomorrow / weekday / date), project and person
     const today = state.snapshot.date,days = (d) => Math.round((Date.parse(d) - Date.parse(today)) / 864e5);
     const WD = WEEKDAYS;
     const due = (d) => {if (!d) return '';const n = days(d);const t = n < 0 ? `${plural(-n, 'day')} overdue` : n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n < 7 ? WD[new Date(d + 'T00:00:00Z').getUTCDay()] : dayText(d);return `<span class="rm-due${n < 0 ? ' late' : n <= 1 ? ' soon' : ''}">${t}</span>`;};
-    const todo = (t, tone, done = false) => `<li><button class="rm-row ${tone}${done ? ' done' : ''}" data-rid="${esc(t.source_ids?.at(-1) || '')}"><i class="rm-circle" aria-hidden="true"></i><span class="rm-main"><b>${esc(t.title)}</b><span class="rm-meta">${done ? '' : due(t.due_date)}<span class="rm-proj"><i style="background:${projectColor(t.project_id)}"></i>${esc(short[t.project_id] || '')}</span><span>${t.owner_id === PERSONA_ID ? 'For ' + esc(nameOf(t.counterparty_id).split(' ')[0]) : 'From ' + esc(nameOf(t.owner_id).split(' ')[0])}</span></span></span></button></li>`;
+    const todo = (t, tone, done = false) => `<li><button class="rm-row ${tone}${done ? ' done' : ''}" data-rid="${esc(t.source_ids?.at(-1) || '')}"><i class="rm-circle" aria-hidden="true"></i><span class="rm-main"><b>${esc(t.title)}</b><span class="rm-meta">${done ? '' : due(t.due_date)}<span class="rm-proj"><i style="background:${projectColor(t.project_id)}"></i>${esc(short[t.project_id] || '')}</span><span>${t.owner_id === PERSONA_ID ? 'For ' + esc(nameOf(t.counterparty_id).split(' ')[0]) : 'From ' + esc(nameOf(t.owner_id).split(' ')[0])}</span></span></span></button>${done ? '' : toolLink(t.id)}</li>`;
     const doneRecently = state.snapshot.task_states.filter((t) => t.status === 'completed' && (t.owner_id === PERSONA_ID || t.counterparty_id === PERSONA_ID) && records[t.source_ids?.at(-1)] && days(records[t.source_ids.at(-1)].occurred_at.slice(0, 10)) >= -7);
     const focus = desk.focus_project_id ? short[desk.focus_project_id] : null,d0 = new Date(today + 'T00:00:00Z');
     const recent = state.visible.filter((r) => ['email', 'meeting', 'chat'].includes(r.kind) && !isSmallTalkOnly(r)).slice(-4).reverse();
@@ -990,4 +1011,5 @@ function renderDesk() {
   dom.desk.querySelectorAll('[data-project]').forEach((b) => b.onclick = () => chooseProject(b.dataset.project));
   dom.desk.querySelectorAll('[data-id]').forEach((b) => b.onclick = () => {actions.setView?.('network');select(b.dataset.id);});
   dom.desk.querySelectorAll('[data-rid]').forEach((b) => b.onclick = () => openRecord(b.dataset.rid));
+  dom.desk.querySelectorAll('[data-tool-task]').forEach((b) => b.onclick = () => actions.openTool(b.dataset.toolTask));
 }

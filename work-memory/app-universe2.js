@@ -15,7 +15,7 @@ import { beginPersonVisit } from './person-view.js';
 import { modal } from './records.js';
 import { mountUniverse, refreshUniverse, setUniverseView, findStyle } from './universe2.js';
 import { mountStyleBar } from './styles/style-bar.js';
-import { state, actions, CONFIG, activeNodes } from './state.js';
+import { state, actions, CONFIG, PERSONA_ID, activeNodes, DATA } from './state.js';
 
 function selectPerson(id) {
   if (!state.snapshot.connections.nodes.some((n) => n.person_id === id)) return;
@@ -61,7 +61,7 @@ function loadTimeline() {
 }
 // Project Timeline opens in place under the header (styles/timeline.html in embed mode, same scenario).
 function showTimeline(on) {
-  if (on) showContributionEntry(false);
+  if (on) {showContributionEntry(false);showMemory(false);showTool(false);}
   const f = $('timelineFrame');
   if (on) loadTimeline();
   if (on) {const top = document.querySelector('header').getBoundingClientRect().bottom;f.style.top = top + 'px';f.style.height = `calc(100dvh - ${top}px)`;}
@@ -71,16 +71,83 @@ function showTimeline(on) {
   if (on) {$('deskView').classList.remove('active');$('networkView').classList.remove('active');}
 }
 
+// Company (managers only) opens the company archive as its own full-screen view, the same way LLM Wiki opens: the page
+// served at /archive/, with Team Pulse under its Tools button. Its Back button posts 'between-company-back'.
+// While a full-screen view (LLM Wiki, My Team) is open, the page underneath is not drawn at all: left visible, its
+// moving labels and 3D canvas could flash through the frame for a moment. `after` waits for the frame's fade-in.
+let coverTimer = 0;
+function cover(on, after = 0) {
+  clearTimeout(coverTimer);
+  if (!on) return document.body.classList.remove('uv2-covered');
+  coverTimer = setTimeout(() => document.body.classList.add('uv2-covered'), after);
+}
+function showCompany(on) {
+  const f = $('companyFrame');
+  if (on && !f.hasAttribute('src')) f.src = `/archive/?embed=1&lang=en&me=${encodeURIComponent(PERSONA_ID)}`;
+  f.hidden = !on; cover(on);
+  if (on) f.focus();
+}
+
+// LLM Wiki opens as its own full-screen view over the product page: the static memory page (memory/), which holds
+// Grace's memory only. Its Back button posts 'between-memory-back' and the view underneath is shown again as it was left.
+function showMemory(on) {
+  const f = $('memoryFrame');
+  f.hidden = !on;
+  if (!on) {
+    cover(false);
+    $('memoryView').focus();
+    return;
+  }
+  function reveal() {
+    f.style.opacity = '';
+    if (f.hidden) return;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      f.animate([{opacity:0}, {opacity:1}], {duration:320, easing:'ease-out'});
+    }
+    cover(true, 360);
+    f.contentWindow.postMessage({type:'between-memory-enter'}, location.origin);
+    f.focus();
+  }
+  if (!f.hasAttribute('src')) {
+    // Keep the desk visible until the map and its textures are loaded.
+    f.style.opacity = '0';
+    f.addEventListener('load', reveal, {once:true});
+    f.src = 'memory/';
+  } else if (f.style.opacity !== '0') {
+    reveal();
+  }
+}
+
+// Tasks (Tool 1 of the company page's New tools) opens in place under the header, in a frame on this person's side
+// and on the day shown here. The company page is only served next to /u/<user>/, so the tab is hidden anywhere else.
+const TOOL_EPOCH = Date.UTC(2025, 8, 1);
+function showTool(on, task) {
+  const f = $('toolFrame');
+  if (on) {
+    showContributionEntry(false);showTimeline(false);showGallery(false);showMemory(false);
+    const day = Math.round((Date.parse(DATA.snapshots[state.dayIndex].date + 'T00:00:00Z') - TOOL_EPOCH) / 864e5);
+    const src = `/company/?view=tools&only=1&embed=1&lang=en&me=${encodeURIComponent(PERSONA_ID)}&day=${day}`;
+    // A task to open goes in the address on first load; a frame already on this day is told by message, without loading again.
+    if (f.dataset.src !== src) {f.dataset.src = src;f.src = src + (task ? `&task=${encodeURIComponent(task)}` : '');}
+    else if (task) f.contentWindow.postMessage({ betweenTool: 'task', id: task }, location.origin);
+    const top = document.querySelector('header').getBoundingClientRect().bottom;f.style.top = top + 'px';f.style.height = `calc(100dvh - ${top}px)`;
+    document.querySelector('.uv-modes').hidden = true;
+    ['deskView', 'networkView', 'timelineView', 'galleryView'].forEach((id) => $(id).classList.remove('active'));
+  }
+  f.hidden = !on;
+  $('toolView').classList.toggle('active', on);
+}
+
 // Directory opens in place under the header, like the timeline; choosing a card returns to Connections.
 function showGallery(on) {
   if (on) showContributionEntry(false);
-  if (on) {showTimeline(false);openGallery();document.querySelector('.uv-modes').hidden = true;} else closeGallery();
+  if (on) {showTool(false);showTimeline(false);showMemory(false);openGallery();document.querySelector('.uv-modes').hidden = true;} else closeGallery();
   $('galleryView').classList.toggle('active', on);
   if (on) ['deskView', 'networkView', 'timelineView'].forEach((id) => $(id).classList.remove('active'));
 }
 
 function setView(v) {
-  showTimeline(false);showGallery(false);
+  showTimeline(false);showGallery(false);showMemory(false);showTool(false);
   state.view = v;
   showContributionEntry(v === 'desk');
   if (STYLE !== 'classic') setUniverseView(v);
@@ -119,7 +186,26 @@ function bind() {
   $('deskView').onclick = () => {pause();clearSelection();setView('desk');};
   $('networkView').onclick = () => setView('network');
   $('timelineView').onclick = () => {pause();showTimeline(true);};
+  $('toolView').hidden = !location.pathname.startsWith('/u/');
+  if (!$('toolView').hidden) actions.openTool = (id) => {pause();showTool(true, id);};
+  $('toolView').onclick = () => {pause();showTool(true);};
+  // The company view is for people who lead a team: it is not on the page of someone with nobody reporting to them.
+  $('companyView').hidden = !location.pathname.startsWith('/u/') || !DATA.people.some((p) => p.reports_to === PERSONA_ID);
+  $('companyView').onclick = () => {pause();showCompany(true);};
+  // Who is signed in; the chip leads back to the sign-in page (/u/), where another person can be chosen.
+  const me = DATA.people.find((p) => p.id === PERSONA_ID);
+  if (location.pathname.startsWith('/u/') && me) {
+    const chip = $('accountChip');
+    chip.querySelector('i').textContent = me.name.split(/\s+/).map((x) => x[0]).join('').slice(0, 2).toUpperCase();
+    chip.querySelector('span').textContent = me.name.split(/\s+/)[0];
+    chip.title = `Signed in as ${me.name} · sign out or switch account`;
+    chip.setAttribute('aria-label', chip.title);
+    chip.hidden = false;
+  }
   $('galleryView').onclick = () => {pause();showGallery(true);};
+  $('memoryView').hidden = PERSONA_ID !== 'grace';
+  $('memoryView').onclick = () => {pause();showMemory(true);};
+  window.addEventListener('message', (e) => {if (e.origin !== location.origin) return;if (e.data?.type === 'between-memory-back') showMemory(false);if (e.data?.type === 'between-company-back') showCompany(false);});
   actions.onGalleryClose = (v) => setView(v);
   $('backPanel').onclick = clearSelection;
   $('clearFilter').onclick = clearSelection;

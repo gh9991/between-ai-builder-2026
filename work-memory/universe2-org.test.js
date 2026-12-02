@@ -10,7 +10,11 @@ for (const snapshot of data.snapshots) for (const history of [true, false]) for 
   const hidden = historicalPeopleAt(data, config, snapshot);
   const ids = snapshot.connections.nodes.map((n) => n.person_id).filter((id) => history || !hidden.has(id));
   const layout = organizationLayout(people, orgs, ids, config.persona_id, config.home_org_id, config.offices, { showHistoricalProjects: projectHistory, projects: projectsAt(data, config, snapshot), records: data.records.filter((r) => r.first_seen_at <= snapshot.as_of) });
-  assert.deepEqual(layout.groups.filter((g) => g.projectId).map((g) => g.projectId).sort(), projectsAt(data, config, snapshot).filter((p) => p.active || projectHistory).map((p) => p.id).sort(), 'Project switch alone determines project clusters, even without visible members');
+  const displayed = new Set(projectsAt(data, config, snapshot).filter((p) => p.active || projectHistory).map((p) => p.id));
+  for (const g of layout.groups.filter((g) => g.projectId)) {
+    assert(displayed.has(g.projectId), 'Only projects the project switch shows get a cluster');
+    assert(g.members.length > 0, 'A project with no outside person to show gets no cluster');
+  }
   assert.deepEqual(Object.keys(layout.positions).sort(), [...new Set([config.persona_id, ...ids])].sort());
   for (const [parent, child] of layout.reports) {
     assert.equal(people[child].reports_to, parent, 'Only actual direct reports get a line');
@@ -44,7 +48,7 @@ for (const showPeople of [false, true]) for (const showProjects of [false, true]
   const layout = organizationLayout(syntheticPeople, {}, showPeople ? ['x'] : [], 'me', 'home', [], {
     projects: [syntheticProjects[0]], records: [{ project_id: 'old', actor_id: 'x' }], showHistoricalProjects: showProjects });
   assert.equal(!!layout.positions.x, showPeople, 'Project switch must not reveal hidden people');
-  assert.equal(layout.groups.some((g) => g.projectId === 'old'), showProjects, 'People switch must not reveal hidden projects');
+  assert.equal(layout.groups.some((g) => g.projectId === 'old'), showProjects && showPeople, 'A project shows only when the project switch allows it and it has someone to show');
   if (showPeople && !showProjects) assert(layout.groups.find((g) => g.id === 'project:unassigned').members.includes('x'), 'Historical contacts remain accessible without expanding their projects');
 }
-console.log('PASS: independent history switches, empty historical clusters, and historical contacts with projects hidden.');
+console.log('PASS: independent history switches, no empty clusters, and historical contacts with projects hidden.');

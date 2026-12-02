@@ -16,10 +16,9 @@ export function createUniverse2Projects({ scene, root, labels, onPerson, onFocus
   const detail = document.createElement('section');
   detail.className = 'uv2-project-detail uv-glass';detail.hidden = true;detail.setAttribute('aria-label', 'Project details');
   root.append(sidebar, detail);
-  const peopleHistory = document.getElementById('uv2PeopleHistory');
-  peopleHistory.onchange = (e) => onPeopleHistory(e.target.checked);
   const history = document.getElementById('uv2FullHistory');
-  history.onchange = () => {fullHistory = history.checked;close();refresh();onProjectHistory?.();};
+  // one switch for the past: finished or paused projects, and the people known only from them
+  history.onchange = () => {fullHistory = history.checked;onPeopleHistory(fullHistory);close();refresh();onProjectHistory?.();};
   const visibleProjects = () => known.filter((p) => (fullHistory || p.active || p.id === selected) && !projectHidden(p.id)); // unticked projects leave the scene
   const projectRecords = (id) => state.visible.filter((r) => r.project_id === id);
   const members = (id) => new Set(projectRecords(id).flatMap((r) => [r.actor_id, ...(r.participant_ids || [])]).filter((id) => people[id]));
@@ -66,8 +65,7 @@ export function createUniverse2Projects({ scene, root, labels, onPerson, onFocus
     // each project: a tick box in its colour (show / hide, ⌥ only this one) and the row that opens its project space
     const item = (p) => {const on = !projectHidden(p.id);return `<div class="uv2-project-row${on ? '' : ' off'}"><button class="uv2-check-btn" role="checkbox" aria-checked="${on}" data-toggle-project="${esc(p.id)}" title="Click to show or hide · ⌥-click to show only this project" aria-label="Show ${esc(p.name)}"><i class="uv2-check${on ? ' on' : ''}" style="--c:${p.color}" aria-hidden="true"></i></button><button class="uv2-project-item ${p.id === selected ? 'selected' : ''}" data-project="${esc(p.id)}" aria-current="${p.id === selected}"><span><b>${esc(p.name)}</b><small>${esc(p.summary)}</small></span><span class="uv2-arrow">↗</span></button></div>`;};
     sidebar.innerHTML = `<div class="uv2-identity"><span>${esc(PERSONA.name.split(' ').map((x) => x[0]).join('').slice(0, 2))}</span><div><b>${esc(PERSONA.name)}</b><small>${esc(PERSONA.role || '')} · ${esc(orgs[PERSONA.organisation_id]?.name || '')}</small></div></div><div class="uv2-stats"><div><b>${humans}</b><small>${contacts.showHistory ? 'contacts so far' : 'current contacts'}</small></div><div><b>${displayed.length}</b><small>${fullHistory ? 'projects so far' : 'projects'}</small></div><div><b>${agents}</b><small>AI assistants</small></div></div><div class="uv2-list-heading"><span>Projects</span><small>Tick to show · click to open</small></div>${displayed.map(item).join('') || '<p class="uv2-empty">Projects appear as their work becomes known.</p>'}${!fullHistory && archived.length ? `<details ${archiveOpen ? 'open' : ''}><summary>Finished / paused projects · ${archived.length}</summary>${archived.map(item).join('')}</details>` : ''}`;
-    peopleHistory.checked = contacts.showHistory;
-    peopleHistory.parentElement.title = `${contacts.historyCount} past ${contacts.historyCount === 1 ? 'person' : 'people'}; people tied to current projects, everyday work or open items always stay`;
+    history.parentElement.title = `${contacts.historyCount} past ${contacts.historyCount === 1 ? 'person' : 'people'}; people tied to current projects, everyday work or open items always stay`;
     sidebar.querySelectorAll('[data-project]').forEach((b) => b.onclick = () => show(b.dataset.project));
     sidebar.querySelectorAll('[data-toggle-project]').forEach((b) => b.onclick = (e) => {e.stopPropagation();onProjectFilter?.(b.dataset.toggleProject, e.altKey, known.map((p) => p.id));});
     const visible = visibleProjects();
@@ -89,7 +87,11 @@ export function createUniverse2Projects({ scene, root, labels, onPerson, onFocus
       if (!o.group.visible) {o.button.hidden = true;continue;}
       point.copy(o.group.position);point.y += o.height;point.project(camera);
       o.button.hidden = point.z > 1 || point.z < -1;
-      o.button.style.left = (point.x * .5 + .5) * w + 'px';o.button.style.top = Math.max(projectMode ? 250 : 190, Math.min(h - 185, (-point.y * .5 + .5) * h)) + 'px';
+      o.button.style.left = (point.x * .5 + .5) * w + 'px';// Labels stay clear of the header. In the Projects view the ones above the line are eased towards it instead of
+      // being cut off at it, so the far side of the ring keeps its curve and the labels do not form one flat row.
+      const y = (-point.y * .5 + .5) * h,line = projectMode ? 250 : 190;
+      const top = projectMode && y < line ? line - 115 * (1 - Math.exp((y - line) / 130)) : Math.max(line, y);
+      o.button.style.top = Math.min(h - 185, top) + 'px';
       o.ring.material.opacity = id === selected ? 1 : .65;
     }
   }

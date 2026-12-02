@@ -1,0 +1,516 @@
+{
+ "about": [
+  "This is what Kai Tanaka (Architect, South Studio of Palm Tree Architects) saw from 1 September 2025 to 30 September 2026: 363 records on 4 projects plus everyday studio work. It is exported from the company workspace database; the people, projects and records are synthetic.",
+  "Drag the timeline and you only see the records Kai had read by that day. Anything that arrives on a weekend, while the studio is closed or while Kai is on leave is read on the next working day.",
+  "43 of the records are project files Kai did not receive but may open: files of Kai's own projects, or folders an admin opened to Kai. They count from the day they were opened and are never unread."
+ ],
+ "about_en": [
+  "This is what Kai Tanaka (Architect, South Studio of Palm Tree Architects) saw from 1 September 2025 to 30 September 2026: 363 records on 4 projects plus everyday studio work. It is exported from the company workspace database; the people, projects and records are synthetic.",
+  "Drag the timeline and you only see the records Kai had read by that day. Anything that arrives on a weekend, while the studio is closed or while Kai is on leave is read on the next working day.",
+  "43 of the records are project files Kai did not receive but may open: files of Kai's own projects, or folders an admin opened to Kai. They count from the day they were opened and are never unread."
+ ],
+ "contribution_report": "./reports/architect.html",
+ "daily_project_id": "studio",
+ "home_org_id": "meridian",
+ "id": "architect",
+ "kind_labels": {
+  "calendar": "Calendar",
+  "chat": "Chat",
+  "document": "File",
+  "email": "Email",
+  "journal": "Work note",
+  "meeting": "Meeting",
+  "note": "Assistant note",
+  "task_update": "Task",
+  "weekly_report": "Weekly report"
+ },
+ "month_markers": [
+  {
+   "date": "2025-09-01",
+   "label": "Sep · Quay Street Offices",
+   "label_en": "Sep · Quay Street Offices"
+  },
+  {
+   "date": "2025-10-01",
+   "label": "Oct · Quay Street Offices",
+   "label_en": "Oct · Quay Street Offices"
+  },
+  {
+   "date": "2025-11-01",
+   "label": "Nov · Quay Street Offices",
+   "label_en": "Nov · Quay Street Offices"
+  },
+  {
+   "date": "2025-12-01",
+   "label": "Dec · Quay Street Offices",
+   "label_en": "Dec · Quay Street Offices"
+  },
+  {
+   "date": "2026-01-01",
+   "label": "Jan · Quay Street Offices",
+   "label_en": "Jan · Quay Street Offices"
+  },
+  {
+   "date": "2026-02-01",
+   "label": "Feb · Quay Street Offices",
+   "label_en": "Feb · Quay Street Offices"
+  },
+  {
+   "date": "2026-03-01",
+   "label": "Mar · Quay Street Offices",
+   "label_en": "Mar · Quay Street Offices"
+  },
+  {
+   "date": "2026-04-01",
+   "label": "Apr · Quay Street Offices",
+   "label_en": "Apr · Quay Street Offices"
+  },
+  {
+   "date": "2026-05-01",
+   "label": "May · Quay Street Offices",
+   "label_en": "May · Quay Street Offices"
+  },
+  {
+   "date": "2026-06-01",
+   "label": "Jun · Quay Street Offices",
+   "label_en": "Jun · Quay Street Offices"
+  },
+  {
+   "date": "2026-07-01",
+   "label": "Jul · Office tower design, Quay Street Offices",
+   "label_en": "Jul · Office tower design, Quay Street Offices"
+  },
+  {
+   "date": "2026-08-01",
+   "label": "Aug · Office tower design, School, Mall competition",
+   "label_en": "Aug · Office tower design, School, Mall competition"
+  },
+  {
+   "date": "2026-09-01",
+   "label": "Sep · Office tower design, School",
+   "label_en": "Sep · Office tower design, School"
+  }
+ ],
+ "offices": [
+  {
+   "center": [
+    0,
+    -4
+   ],
+   "city": "Shenzhen",
+   "city_en": "Shenzhen",
+   "color": "dce5d4",
+   "columns": 5,
+   "id": "south",
+   "label": "South Office",
+   "label_en": "South Office",
+   "office": "south",
+   "organisation_id": "meridian",
+   "size": [
+    15,
+    13
+   ]
+  },
+  {
+   "center": [
+    -12,
+    -5
+   ],
+   "city": "Shenzhen",
+   "city_en": "Shenzhen",
+   "color": "d4e3e5",
+   "columns": 2,
+   "id": "north",
+   "label": "North Office",
+   "label_en": "North Office",
+   "office": "north",
+   "organisation_id": "meridian",
+   "size": [
+    6,
+    7
+   ]
+  },
+  {
+   "center": [
+    15.5,
+    -5
+   ],
+   "city": "Hong Kong",
+   "city_en": "Hong Kong",
+   "color": "e9dce0",
+   "columns": 2,
+   "id": "hong_kong",
+   "label": "Hong Kong Office",
+   "label_en": "Hong Kong Office",
+   "organisation_id": "meridian_hk",
+   "size": [
+    8,
+    9
+   ]
+  }
+ ],
+ "orgs": {
+  "axis": {
+   "color": "8f9fb3",
+   "position": [
+    -10.21,
+    0,
+    -5.29
+   ]
+  },
+  "buildright": {
+   "color": "b9826a",
+   "position": [
+    -3.1,
+    0,
+    -11.07
+   ]
+  },
+  "civic": {
+   "color": "a997bc",
+   "position": [
+    -5.98,
+    0,
+    -9.83
+   ]
+  },
+  "crestline": {
+   "color": "be926d",
+   "position": [
+    -7.26,
+    0,
+    8.92
+   ]
+  },
+  "horizon": {
+   "color": "a98f6a",
+   "position": [
+    -11.47,
+    0,
+    0.78
+   ]
+  },
+  "lakeside": {
+   "color": "d1b475",
+   "position": [
+    -8.4,
+    0,
+    -7.85
+   ]
+  },
+  "meridian": {
+   "color": "879d7b",
+   "position": [
+    0,
+    0,
+    1
+   ]
+  },
+  "portside": {
+   "color": "7f9fb0",
+   "position": [
+    13.8,
+    0,
+    4.5
+   ]
+  },
+  "quantocost": {
+   "color": "9aa57a",
+   "position": [
+    -10.84,
+    0,
+    3.85
+   ]
+  },
+  "skinlab": {
+   "color": "99a49f",
+   "position": [
+    -11.26,
+    0,
+    -2.34
+   ]
+  },
+  "stonebridge": {
+   "color": "b0956f",
+   "position": [
+    8.4,
+    0,
+    -7.85
+   ]
+  },
+  "summit": {
+   "color": "789da1",
+   "position": [
+    -9.4,
+    0,
+    6.63
+   ]
+  }
+ },
+ "period_label": "Sep 2025 – Sep 2026",
+ "persona_id": "kai",
+ "persona_role_label": "Architect",
+ "persona_role_label_en": "Architect",
+ "projects": {
+  "lakeside": {
+   "color": "d1b475",
+   "goal": "The school from design development and building drawings to the permit, choosing the builder and starting on site.",
+   "goal_en": "The school from design development and building drawings to the permit, choosing the builder and starting on site.",
+   "model": "school",
+   "short": "School",
+   "short_en": "School"
+  },
+  "northgate": {
+   "color": "789da1",
+   "goal": "From the overall design (approved in June) to a detailed design with the structural, services, façade and cost consultants, ready for construction drawings.",
+   "goal_en": "From the overall design (approved in June) to a detailed design with the structural, services, façade and cost consultants, ready for construction drawings.",
+   "model": "tower",
+   "short": "Office tower design",
+   "short_en": "Office tower design"
+  },
+  "quay_street": {
+   "color": "a3a06d",
+   "goal": "An eight-storey office building for Portside Properties, built by Stonebridge. Laura leads; Kai was the site architect and worked from the site office until practical completion on 10 July 2026.",
+   "goal_en": "An eight-storey office building for Portside Properties, built by Stonebridge. Laura leads; Kai was the site architect and worked from the site office until practical completion on 10 July 2026.",
+   "model": "tower",
+   "short": "Quay Street Offices",
+   "short_en": "Quay Street Offices"
+  },
+  "riverside": {
+   "color": "be926d",
+   "goal": "An invited design competition for a riverside mall: brief, site visit, options, submission, shortlist, interview, and the win.",
+   "goal_en": "An invited design competition for a riverside mall: brief, site visit, options, submission, shortlist, interview, and the win.",
+   "model": "mall",
+   "short": "Mall competition",
+   "short_en": "Mall competition"
+  },
+  "studio": {
+   "color": "829b83",
+   "goal": "Starting the job, studio meetings, reviews, leave, weekly reports and personal notes.",
+   "goal_en": "Starting the job, studio meetings, reviews, leave, weekly reports and personal notes.",
+   "model": "desk",
+   "short": "Studio",
+   "short_en": "Studio"
+  }
+ },
+ "relationship_labels": {
+  "assistant": {
+   "en": "AI assistant",
+   "zh": "AI assistant"
+  },
+  "authority": {
+   "en": "Authority",
+   "zh": "Authority"
+  },
+  "client": {
+   "en": "Client",
+   "zh": "Client"
+  },
+  "client_pm": {
+   "en": "Client project manager",
+   "zh": "Client project manager"
+  },
+  "colleague": {
+   "en": "Colleague",
+   "zh": "Colleague"
+  },
+  "consultant": {
+   "en": "Consultant",
+   "zh": "Consultant"
+  },
+  "contractor": {
+   "en": "Builder",
+   "zh": "Builder"
+  },
+  "engineer": {
+   "en": "Engineer",
+   "zh": "Engineer"
+  },
+  "junior": {
+   "en": "Architectural assistant",
+   "zh": "Architectural assistant"
+  },
+  "landlord": {
+   "en": "Shopping centre (landlord)",
+   "zh": "Shopping centre (landlord)"
+  },
+  "manager": {
+   "en": "Line manager (+1)",
+   "zh": "Line manager (+1)"
+  },
+  "other_office": {
+   "en": "Hong Kong office colleague",
+   "zh": "Hong Kong office colleague"
+  },
+  "partner_office": {
+   "en": "North Office colleague",
+   "zh": "North Office colleague"
+  },
+  "peer": {
+   "en": "Peer",
+   "zh": "Peer"
+  },
+  "project_lead": {
+   "en": "Project lead",
+   "zh": "Project lead"
+  },
+  "self": {
+   "en": "Me",
+   "zh": "Me"
+  },
+  "skip_manager": {
+   "en": "Principal (+2)",
+   "zh": "Principal (+2)"
+  },
+  "studio_admin": {
+   "en": "Studio manager",
+   "zh": "Studio manager"
+  }
+ },
+ "special_days": [
+  {
+   "from": "2025-12-24",
+   "label": "Christmas and New Year · studio closed",
+   "label_en": "Christmas and New Year · studio closed",
+   "to": "2026-01-02"
+  },
+  {
+   "from": "2026-07-06",
+   "label": "Annual leave · updates waiting to be read",
+   "label_en": "Annual leave · updates waiting to be read",
+   "to": "2026-07-10"
+  }
+ ],
+ "stages": [
+  "Competition",
+  "Concept design",
+  "Detailed design",
+  "Coordination & cost",
+  "Drawings & versions",
+  "Permits & approvals",
+  "Choosing the builder & building",
+  "Handover & defects",
+  "Helping another office",
+  "Studies & site plans",
+  "Studio",
+  "Outcomes"
+ ],
+ "stages_en": [
+  "Competition",
+  "Concept design",
+  "Detailed design",
+  "Coordination & cost",
+  "Drawings & versions",
+  "Permits & approvals",
+  "Choosing the builder & building",
+  "Handover & defects",
+  "Helping another office",
+  "Studies & site plans",
+  "Studio",
+  "Outcomes"
+ ],
+ "status_labels": {
+  "active": "Active",
+  "blocked": "Blocked",
+  "builder_appointed": "Builder chosen",
+  "building": "Building work under way",
+  "cd_preparation": "Getting ready for construction drawings",
+  "client_decisions": "Waiting for client decisions",
+  "closed": "Closed",
+  "competition": "Competition",
+  "completed": "Completed",
+  "concept": "Overall design",
+  "concept_approved": "Overall design approved",
+  "concept_submitted": "Overall design sent for approval",
+  "construction_drawings": "Drawing the building drawings",
+  "cost_review": "Checking the cost",
+  "dd50_issued": "Half-way drawings sent",
+  "dd_issued": "Detailed drawings finished",
+  "defects_list": "Inspections and the list of defects",
+  "delivered": "Delivered; waiting for the client",
+  "design": "Designing",
+  "design_development": "Detailed design",
+  "design_signed_off": "Design signed off",
+  "final_dd": "Finishing the detailed drawings",
+  "finishing": "Finishing construction",
+  "fixing_defects": "Fixing defects",
+  "handed_back": "Handed back to Hong Kong",
+  "in_progress": "In progress",
+  "interviewed": "Presented to the jury",
+  "jury_review": "Jury reviewing",
+  "masterplan": "Site plan study",
+  "on_hold": "On hold",
+  "on_site": "Building on site",
+  "open": "Open",
+  "opened": "Open to the public",
+  "over_budget": "Over budget, finding savings",
+  "permit_approved": "Permit approved",
+  "permit_comments": "Answering council comments",
+  "permit_lodged": "Permit applied for",
+  "pre_start": "Getting ready to build",
+  "pricing": "Builders pricing the work",
+  "report_sent": "Report sent",
+  "rework": "Redoing work on the new drawings",
+  "shortlisted": "Shortlisted",
+  "study": "Study under way",
+  "submitted": "Submitted",
+  "supporting": "Helping the Hong Kong team",
+  "tender_evaluation": "Comparing builders' prices",
+  "tendering": "Builders pricing the work",
+  "waiting": "Waiting",
+  "won": "Won"
+ },
+ "status_labels_en": {
+  "active": "Active",
+  "blocked": "Blocked",
+  "builder_appointed": "Builder chosen",
+  "building": "Building work under way",
+  "cd_preparation": "Getting ready for construction drawings",
+  "client_decisions": "Waiting for client decisions",
+  "closed": "Closed",
+  "competition": "Competition",
+  "completed": "Completed",
+  "concept": "Overall design",
+  "concept_approved": "Overall design approved",
+  "concept_submitted": "Overall design sent for approval",
+  "construction_drawings": "Drawing the building drawings",
+  "cost_review": "Checking the cost",
+  "dd50_issued": "Half-way drawings sent",
+  "dd_issued": "Detailed drawings finished",
+  "defects_list": "Inspections and the list of defects",
+  "delivered": "Delivered; waiting for the client",
+  "design": "Designing",
+  "design_development": "Detailed design",
+  "design_signed_off": "Design signed off",
+  "final_dd": "Finishing the detailed drawings",
+  "finishing": "Finishing construction",
+  "fixing_defects": "Fixing defects",
+  "handed_back": "Handed back to Hong Kong",
+  "in_progress": "In progress",
+  "interviewed": "Presented to the jury",
+  "jury_review": "Jury reviewing",
+  "masterplan": "Site plan study",
+  "on_hold": "On hold",
+  "on_site": "Building on site",
+  "open": "Open",
+  "opened": "Open to the public",
+  "over_budget": "Over budget, finding savings",
+  "permit_approved": "Permit approved",
+  "permit_comments": "Answering council comments",
+  "permit_lodged": "Permit applied for",
+  "pre_start": "Getting ready to build",
+  "pricing": "Builders pricing the work",
+  "report_sent": "Report sent",
+  "rework": "Redoing work on the new drawings",
+  "shortlisted": "Shortlisted",
+  "study": "Study under way",
+  "submitted": "Submitted",
+  "supporting": "Helping the Hong Kong team",
+  "tender_evaluation": "Comparing builders' prices",
+  "tendering": "Builders pricing the work",
+  "waiting": "Waiting",
+  "won": "Won"
+ },
+ "title": "Kai · Architect",
+ "title_en": "Kai · Architect"
+}

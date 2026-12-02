@@ -1,0 +1,572 @@
+{
+ "about": [
+  "This is what Siyi Li (Architectural Assistant, South Studio of Palm Tree Architects) saw from 1 September 2025 to 30 September 2026: 380 records on 8 projects plus everyday studio work. It is exported from the company workspace database; the people, projects and records are synthetic.",
+  "Drag the timeline and you only see the records Siyi had read by that day. Anything that arrives on a weekend, while the studio is closed or while Siyi is on leave is read on the next working day.",
+  "28 of the records are project files Siyi did not receive but may open: files of Siyi's own projects, or folders an admin opened to Siyi. They count from the day they were opened and are never unread."
+ ],
+ "about_en": [
+  "This is what Siyi Li (Architectural Assistant, South Studio of Palm Tree Architects) saw from 1 September 2025 to 30 September 2026: 380 records on 8 projects plus everyday studio work. It is exported from the company workspace database; the people, projects and records are synthetic.",
+  "Drag the timeline and you only see the records Siyi had read by that day. Anything that arrives on a weekend, while the studio is closed or while Siyi is on leave is read on the next working day.",
+  "28 of the records are project files Siyi did not receive but may open: files of Siyi's own projects, or folders an admin opened to Siyi. They count from the day they were opened and are never unread."
+ ],
+ "contribution_report": "./reports/architect.html",
+ "daily_project_id": "studio",
+ "home_org_id": "meridian",
+ "id": "architect",
+ "kind_labels": {
+  "calendar": "Calendar",
+  "chat": "Chat",
+  "document": "File",
+  "email": "Email",
+  "journal": "Work note",
+  "meeting": "Meeting",
+  "note": "Assistant note",
+  "task_update": "Task",
+  "weekly_report": "Weekly report"
+ },
+ "month_markers": [
+  {
+   "date": "2025-09-01",
+   "label": "Sep · studio work",
+   "label_en": "Sep · studio work"
+  },
+  {
+   "date": "2025-10-01",
+   "label": "Oct · School",
+   "label_en": "Oct · School"
+  },
+  {
+   "date": "2025-11-01",
+   "label": "Nov · School",
+   "label_en": "Nov · School"
+  },
+  {
+   "date": "2025-12-01",
+   "label": "Dec · School, Community hall handover",
+   "label_en": "Dec · School, Community hall handover"
+  },
+  {
+   "date": "2026-01-01",
+   "label": "Jan · Hotel competition",
+   "label_en": "Jan · Hotel competition"
+  },
+  {
+   "date": "2026-02-01",
+   "label": "Feb · Hotel competition, School, Office tower design",
+   "label_en": "Feb · Hotel competition, School, Office tower design"
+  },
+  {
+   "date": "2026-03-01",
+   "label": "Mar · Office tower design, Hotel competition",
+   "label_en": "Mar · Office tower design, Hotel competition"
+  },
+  {
+   "date": "2026-04-01",
+   "label": "Apr · Office tower design, School, Hospital site plan",
+   "label_en": "Apr · Office tower design, School, Hospital site plan"
+  },
+  {
+   "date": "2026-05-01",
+   "label": "May · School, Office tower design, Apartment competition",
+   "label_en": "May · School, Office tower design, Apartment competition"
+  },
+  {
+   "date": "2026-06-01",
+   "label": "Jun · Hospital site plan, School, Office tower design",
+   "label_en": "Jun · Hospital site plan, School, Office tower design"
+  },
+  {
+   "date": "2026-07-01",
+   "label": "Jul · Mall competition, Office tower design, School",
+   "label_en": "Jul · Mall competition, Office tower design, School"
+  },
+  {
+   "date": "2026-08-01",
+   "label": "Aug · Mall competition, Office tower design, School",
+   "label_en": "Aug · Mall competition, Office tower design, School"
+  },
+  {
+   "date": "2026-09-01",
+   "label": "Sep · Office tower design, Mall competition, School",
+   "label_en": "Sep · Office tower design, Mall competition, School"
+  }
+ ],
+ "offices": [
+  {
+   "center": [
+    0,
+    -4
+   ],
+   "city": "Shenzhen",
+   "city_en": "Shenzhen",
+   "color": "dce5d4",
+   "columns": 5,
+   "id": "south",
+   "label": "South Office",
+   "label_en": "South Office",
+   "office": "south",
+   "organisation_id": "meridian",
+   "size": [
+    15,
+    13
+   ]
+  },
+  {
+   "center": [
+    -12,
+    -5
+   ],
+   "city": "Shenzhen",
+   "city_en": "Shenzhen",
+   "color": "d4e3e5",
+   "columns": 2,
+   "id": "north",
+   "label": "North Office",
+   "label_en": "North Office",
+   "office": "north",
+   "organisation_id": "meridian",
+   "size": [
+    6,
+    7
+   ]
+  },
+  {
+   "center": [
+    15.5,
+    -5
+   ],
+   "city": "Hong Kong",
+   "city_en": "Hong Kong",
+   "color": "e9dce0",
+   "columns": 2,
+   "id": "hong_kong",
+   "label": "Hong Kong Office",
+   "label_en": "Hong Kong Office",
+   "organisation_id": "meridian_hk",
+   "size": [
+    8,
+    9
+   ]
+  }
+ ],
+ "orgs": {
+  "aster": {
+   "color": "9b7fbf",
+   "position": [
+    11.47,
+    0,
+    0.78
+   ]
+  },
+  "axis": {
+   "color": "8f9fb3",
+   "position": [
+    -10.21,
+    0,
+    -5.29
+   ]
+  },
+  "bayside_trust": {
+   "color": "a6b95e",
+   "position": [
+    5.98,
+    0,
+    -9.83
+   ]
+  },
+  "bayview_medical": {
+   "color": "5fb3a8",
+   "position": [
+    10.21,
+    0,
+    -5.29
+   ]
+  },
+  "buildright": {
+   "color": "b9826a",
+   "position": [
+    -3.1,
+    0,
+    -11.07
+   ]
+  },
+  "civic": {
+   "color": "a997bc",
+   "position": [
+    -5.98,
+    0,
+    -9.83
+   ]
+  },
+  "crestline": {
+   "color": "be926d",
+   "position": [
+    -7.26,
+    0,
+    8.92
+   ]
+  },
+  "horizon": {
+   "color": "a98f6a",
+   "position": [
+    -11.47,
+    0,
+    0.78
+   ]
+  },
+  "lakeside": {
+   "color": "d1b475",
+   "position": [
+    -8.4,
+    0,
+    -7.85
+   ]
+  },
+  "meridian": {
+   "color": "879d7b",
+   "position": [
+    0,
+    0,
+    1
+   ]
+  },
+  "quantocost": {
+   "color": "9aa57a",
+   "position": [
+    -10.84,
+    0,
+    3.85
+   ]
+  },
+  "skinlab": {
+   "color": "99a49f",
+   "position": [
+    -11.26,
+    0,
+    -2.34
+   ]
+  },
+  "summit": {
+   "color": "789da1",
+   "position": [
+    -9.4,
+    0,
+    6.63
+   ]
+  },
+  "tidewater": {
+   "color": "b97fb5",
+   "position": [
+    4.58,
+    0,
+    10.55
+   ]
+  },
+  "westpark_health": {
+   "color": "6fb3d9",
+   "position": [
+    9.4,
+    0,
+    6.63
+   ]
+  }
+ },
+ "period_label": "Sep 2025 – Sep 2026",
+ "persona_id": "siyi",
+ "persona_role_label": "Architectural Assistant",
+ "persona_role_label_en": "Architectural Assistant",
+ "projects": {
+  "bayside_hall": {
+   "color": "a6b95e",
+   "goal": "Take over the last months of a community hall under construction: builder's questions, inspections, opening on 12 December, defects fixed.",
+   "goal_en": "Take over the last months of a community hall under construction: builder's questions, inspections, opening on 12 December, defects fixed.",
+   "model": "hall",
+   "short": "Community hall handover",
+   "short_en": "Community hall handover"
+  },
+  "grand_hotel": {
+   "color": "9b7fbf",
+   "goal": "A one-month invited competition for a hotel tower: the tower shape was reversed at the second review; entry in on 13 February; second place.",
+   "goal_en": "A one-month invited competition for a hotel tower: the tower shape was reversed at the second review; entry in on 13 February; second place.",
+   "model": "hotel",
+   "short": "Hotel competition",
+   "short_en": "Hotel competition"
+  },
+  "harbour_clinic": {
+   "color": "5fb3a8",
+   "goal": "Turn a floor of an existing building into a family clinic: design, prices, building work, opening on 6 April, defects fixed.",
+   "goal_en": "Turn a floor of an existing building into a family clinic: design, prices, building work, opening on 6 April, defects fixed.",
+   "model": "clinic",
+   "short": "Clinic interior",
+   "short_en": "Clinic interior"
+  },
+  "lakeside": {
+   "color": "d1b475",
+   "goal": "The school from design development and building drawings to the permit, choosing the builder and starting on site.",
+   "goal_en": "The school from design development and building drawings to the permit, choosing the builder and starting on site.",
+   "model": "school",
+   "short": "School",
+   "short_en": "School"
+  },
+  "northgate": {
+   "color": "789da1",
+   "goal": "From the overall design (approved in June) to a detailed design with the structural, services, façade and cost consultants, ready for construction drawings.",
+   "goal_en": "From the overall design (approved in June) to a detailed design with the structural, services, façade and cost consultants, ready for construction drawings.",
+   "model": "tower",
+   "short": "Office tower design",
+   "short_en": "Office tower design"
+  },
+  "pier_apartments": {
+   "color": "b97fb5",
+   "goal": "A two-week invited competition for apartments on a pier: entry in on 15 May; not won on 12 June.",
+   "goal_en": "A two-week invited competition for apartments on a pier: entry in on 15 May; not won on 12 June.",
+   "model": "apartments",
+   "short": "Apartment competition",
+   "short_en": "Apartment competition"
+  },
+  "riverside": {
+   "color": "be926d",
+   "goal": "An invited design competition for a riverside mall: brief, site visit, options, submission, shortlist, interview, and the win.",
+   "goal_en": "An invited design competition for a riverside mall: brief, site visit, options, submission, shortlist, interview, and the win.",
+   "model": "mall",
+   "short": "Mall competition",
+   "short_en": "Mall competition"
+  },
+  "studio": {
+   "color": "829b83",
+   "goal": "Starting the job, studio meetings, reviews, leave, weekly reports and personal notes.",
+   "goal_en": "Starting the job, studio meetings, reviews, leave, weekly reports and personal notes.",
+   "model": "desk",
+   "short": "Studio",
+   "short_en": "Studio"
+  },
+  "westpark_hospital": {
+   "color": "6fb3d9",
+   "goal": "An overall site plan for a hospital extension: three options, two workshops, a preferred option and report in May; on hold since June when the money was paused.",
+   "goal_en": "An overall site plan for a hospital extension: three options, two workshops, a preferred option and report in May; on hold since June when the money was paused.",
+   "model": "hospital",
+   "short": "Hospital site plan",
+   "short_en": "Hospital site plan"
+  }
+ },
+ "relationship_labels": {
+  "assistant": {
+   "en": "AI assistant",
+   "zh": "AI assistant"
+  },
+  "authority": {
+   "en": "Authority",
+   "zh": "Authority"
+  },
+  "client": {
+   "en": "Client",
+   "zh": "Client"
+  },
+  "client_pm": {
+   "en": "Client project manager",
+   "zh": "Client project manager"
+  },
+  "colleague": {
+   "en": "Colleague",
+   "zh": "Colleague"
+  },
+  "consultant": {
+   "en": "Consultant",
+   "zh": "Consultant"
+  },
+  "contractor": {
+   "en": "Builder",
+   "zh": "Builder"
+  },
+  "engineer": {
+   "en": "Engineer",
+   "zh": "Engineer"
+  },
+  "junior": {
+   "en": "Architectural assistant",
+   "zh": "Architectural assistant"
+  },
+  "landlord": {
+   "en": "Shopping centre (landlord)",
+   "zh": "Shopping centre (landlord)"
+  },
+  "manager": {
+   "en": "Line manager (+1)",
+   "zh": "Line manager (+1)"
+  },
+  "other_office": {
+   "en": "Hong Kong office colleague",
+   "zh": "Hong Kong office colleague"
+  },
+  "partner_office": {
+   "en": "North Office colleague",
+   "zh": "North Office colleague"
+  },
+  "peer": {
+   "en": "Peer",
+   "zh": "Peer"
+  },
+  "project_lead": {
+   "en": "Project lead",
+   "zh": "Project lead"
+  },
+  "self": {
+   "en": "Me",
+   "zh": "Me"
+  },
+  "skip_manager": {
+   "en": "Principal (+2)",
+   "zh": "Principal (+2)"
+  },
+  "studio_admin": {
+   "en": "Studio manager",
+   "zh": "Studio manager"
+  }
+ },
+ "special_days": [
+  {
+   "from": "2025-12-24",
+   "label": "Christmas and New Year · studio closed",
+   "label_en": "Christmas and New Year · studio closed",
+   "to": "2026-01-02"
+  },
+  {
+   "from": "2026-03-25",
+   "label": "Annual leave · updates waiting to be read",
+   "label_en": "Annual leave · updates waiting to be read",
+   "to": "2026-03-26"
+  }
+ ],
+ "stages": [
+  "Competition",
+  "Concept design",
+  "Detailed design",
+  "Coordination & cost",
+  "Drawings & versions",
+  "Permits & approvals",
+  "Choosing the builder & building",
+  "Handover & defects",
+  "Helping another office",
+  "Studies & site plans",
+  "Studio",
+  "Outcomes"
+ ],
+ "stages_en": [
+  "Competition",
+  "Concept design",
+  "Detailed design",
+  "Coordination & cost",
+  "Drawings & versions",
+  "Permits & approvals",
+  "Choosing the builder & building",
+  "Handover & defects",
+  "Helping another office",
+  "Studies & site plans",
+  "Studio",
+  "Outcomes"
+ ],
+ "status_labels": {
+  "active": "Active",
+  "blocked": "Blocked",
+  "builder_appointed": "Builder chosen",
+  "building": "Building work under way",
+  "cd_preparation": "Getting ready for construction drawings",
+  "client_decisions": "Waiting for client decisions",
+  "closed": "Closed",
+  "competition": "Competition",
+  "completed": "Completed",
+  "concept": "Overall design",
+  "concept_approved": "Overall design approved",
+  "concept_submitted": "Overall design sent for approval",
+  "construction_drawings": "Drawing the building drawings",
+  "cost_review": "Checking the cost",
+  "dd50_issued": "Half-way drawings sent",
+  "dd_issued": "Detailed drawings finished",
+  "defects_list": "Inspections and the list of defects",
+  "delivered": "Delivered; waiting for the client",
+  "design": "Designing",
+  "design_development": "Detailed design",
+  "design_signed_off": "Design signed off",
+  "final_dd": "Finishing the detailed drawings",
+  "finishing": "Finishing construction",
+  "fixing_defects": "Fixing defects",
+  "handed_back": "Handed back to Hong Kong",
+  "in_progress": "In progress",
+  "interviewed": "Presented to the jury",
+  "jury_review": "Jury reviewing",
+  "masterplan": "Site plan study",
+  "on_hold": "On hold",
+  "on_site": "Building on site",
+  "open": "Open",
+  "opened": "Open to the public",
+  "over_budget": "Over budget, finding savings",
+  "permit_approved": "Permit approved",
+  "permit_comments": "Answering council comments",
+  "permit_lodged": "Permit applied for",
+  "pre_start": "Getting ready to build",
+  "pricing": "Builders pricing the work",
+  "report_sent": "Report sent",
+  "rework": "Redoing work on the new drawings",
+  "shortlisted": "Shortlisted",
+  "study": "Study under way",
+  "submitted": "Submitted",
+  "supporting": "Helping the Hong Kong team",
+  "tender_evaluation": "Comparing builders' prices",
+  "tendering": "Builders pricing the work",
+  "waiting": "Waiting",
+  "won": "Won"
+ },
+ "status_labels_en": {
+  "active": "Active",
+  "blocked": "Blocked",
+  "builder_appointed": "Builder chosen",
+  "building": "Building work under way",
+  "cd_preparation": "Getting ready for construction drawings",
+  "client_decisions": "Waiting for client decisions",
+  "closed": "Closed",
+  "competition": "Competition",
+  "completed": "Completed",
+  "concept": "Overall design",
+  "concept_approved": "Overall design approved",
+  "concept_submitted": "Overall design sent for approval",
+  "construction_drawings": "Drawing the building drawings",
+  "cost_review": "Checking the cost",
+  "dd50_issued": "Half-way drawings sent",
+  "dd_issued": "Detailed drawings finished",
+  "defects_list": "Inspections and the list of defects",
+  "delivered": "Delivered; waiting for the client",
+  "design": "Designing",
+  "design_development": "Detailed design",
+  "design_signed_off": "Design signed off",
+  "final_dd": "Finishing the detailed drawings",
+  "finishing": "Finishing construction",
+  "fixing_defects": "Fixing defects",
+  "handed_back": "Handed back to Hong Kong",
+  "in_progress": "In progress",
+  "interviewed": "Presented to the jury",
+  "jury_review": "Jury reviewing",
+  "masterplan": "Site plan study",
+  "on_hold": "On hold",
+  "on_site": "Building on site",
+  "open": "Open",
+  "opened": "Open to the public",
+  "over_budget": "Over budget, finding savings",
+  "permit_approved": "Permit approved",
+  "permit_comments": "Answering council comments",
+  "permit_lodged": "Permit applied for",
+  "pre_start": "Getting ready to build",
+  "pricing": "Builders pricing the work",
+  "report_sent": "Report sent",
+  "rework": "Redoing work on the new drawings",
+  "shortlisted": "Shortlisted",
+  "study": "Study under way",
+  "submitted": "Submitted",
+  "supporting": "Helping the Hong Kong team",
+  "tender_evaluation": "Comparing builders' prices",
+  "tendering": "Builders pricing the work",
+  "waiting": "Waiting",
+  "won": "Won"
+ },
+ "title": "Siyi · Architectural Assistant",
+ "title_en": "Siyi · Architectural Assistant"
+}

@@ -259,7 +259,7 @@
                   {
                     "source_id": "R-T-HL-02-completed",
                     "field": "body",
-                    "quote": "Area table from the brief and a site model with the old ferry landing.\n\nTask T-HL-02 is complete. This closes only the action named above; it does not imply acceptance of other work."
+                    "quote": "Area table from the brief and a site model with the old ferry landing.\n\nTask T-HL-02 is complete."
                   },
                   {
                     "source_id": "R-HL-012",
@@ -269,7 +269,7 @@
                   {
                     "source_id": "R-T-HL-03-completed",
                     "field": "body",
-                    "quote": "Site plan and model redone.\n\nTask T-HL-03 is complete. This closes only the action named above; it does not imply acceptance of other work."
+                    "quote": "Site plan and model redone.\n\nTask T-HL-03 is complete."
                   }
                 ]
               }
@@ -597,7 +597,7 @@
               {
                 "source_id": "R-T-HL-02-completed",
                 "field": "body",
-                "quote": "Area table from the brief and a site model with the old ferry landing.\n\nTask T-HL-02 is complete. This closes only the action named above; it does not imply acceptance of other work."
+                "quote": "Area table from the brief and a site model with the old ferry landing.\n\nTask T-HL-02 is complete."
               },
               {
                 "source_id": "R-HL-012",
@@ -607,7 +607,7 @@
               {
                 "source_id": "R-T-HL-03-completed",
                 "field": "body",
-                "quote": "Site plan and model redone.\n\nTask T-HL-03 is complete. This closes only the action named above; it does not imply acceptance of other work."
+                "quote": "Site plan and model redone.\n\nTask T-HL-03 is complete."
               }
             ]
           },

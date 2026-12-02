@@ -16,7 +16,7 @@ export function attentionAt(data, snapshot, viewerId) {
     if (task.owner_id !== viewerId || ['completed', 'cancelled', 'canceled'].includes(task.status)) continue;
     const recordId = (task.source_ids || []).find((id) => known.has(id));
     if (!recordId) continue;
-    add(task.counterparty_id, { label: task.overdue ? 'My action item · overdue' : 'My action item', text: task.title, recordId, projectId: task.project_id, dueDate: task.due_date, overdue: !!task.overdue });
+    add(task.counterparty_id, { label: task.overdue ? 'My action item · overdue' : 'My action item', text: task.title, recordId, taskId: task.id, projectId: task.project_id, dueDate: task.due_date, overdue: !!task.overdue });
   }
   return result;
 }

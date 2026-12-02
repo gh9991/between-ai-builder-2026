@@ -55,7 +55,8 @@ export function pause() {
 export function play() {
   if (state.playTimer) {pause();return;}
   actions.setView('network');
-  if (state.dayIndex === LAST) setDay(0);
+  // A replay from the end starts on the day the person joined, not on the empty days an archive may hold before it.
+  if (state.dayIndex === LAST) setDay(Math.max(0, DATA.snapshots.findIndex((s) => s.date === PERSONA.joined_practice)));
   $('playButton').textContent = 'Ⅱ Pause';
   $('playButton').setAttribute('aria-label', 'Pause the replay');
   state.playTimer = setInterval(() => {

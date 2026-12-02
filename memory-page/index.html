@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Grace · LLM Wiki</title><link rel="stylesheet" href="style.css?v=ring-2"><link rel="stylesheet" href="increment.css?v=inc-12"></head><body><div class="stage" id="stage"><canvas id="cv" aria-label="Grace’s interactive project neural map"></canvas>
+<div class="hdr"><button id="backToBetween" class="back" hidden aria-label="Back to Between" title="Back to Between"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button><div><div class="h1">LLM Wiki<span> · Grace’s work memory in OKF</span></div></div></div>
+<nav class="rail glass" aria-label="Map tools"><button id="tool-home" title="Overview" aria-label="Overview" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-8 9 8M5 9v12h5v-7h4v7h5V9"/></svg></button><button id="tool-layers" title="Projects" aria-label="Projects" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></button><button id="tool-calendar" title="Replay the year" aria-label="Replay the year" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 4.5l12.5 7.5L7 19.5z"/></svg></button><button id="tool-chart" title="Archive statistics" aria-label="Archive statistics" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 21h20M4 20v-6h3v6m3 0V9h3v11m3 0V4h3v16"/></svg></button><button id="tool-settings" title="Display settings" aria-label="Display settings" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m10 2 4 0 .8 2.8 2 .9 2.5-1.1 2 3.5-2.1 2v2.8l2.1 2-2 3.5-2.5-1.1-2 .9L14 21h-4l-.8-2.8-2-.9-2.5 1.1-2-3.5 2.1-2v-2.8l-2.1-2 2-3.5 2.5 1.1 2-.9Z"/><circle cx="12" cy="11.5" r="3"/></svg></button></nav><div class="ringnav glass" role="group" aria-label="Turn the ring of projects"><button id="ringPrev" title="Previous projects" aria-label="Previous projects"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="ringNext" title="Next projects" aria-label="Next projects"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><aside id="tools" class="glass" hidden></aside><div class="srch"><div class="box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><input id="q" type="search" placeholder="Search projects, events, people…" aria-label="搜索记录和事件" autocomplete="off"><kbd>⌘ K</kbd></div></div>
+<div class="tsize glass" role="group" aria-label="Text size of the side panel"><button id="textSmaller" title="Smaller text in the side panel" aria-label="Smaller text">A−</button><button id="textLarger" title="Larger text in the side panel" aria-label="Larger text">A+</button></div>
+<div id="res" hidden></div>
+<div class="det" id="det" hidden></div>
+<div class="dock"><div class="inc glass" id="inc"></div>
+<div class="pill glass">
+<div class="stat"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><div><b id="sP">0</b><span>Projects</span></div></div>
+<div class="stat"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M11 7l-5 10M13 7l5 10M7.5 19h9"/></svg><div><b id="sE">0</b><span>Events</span></div></div>
+<div class="stat"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.2"/><circle cx="18" cy="5" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M8 11l8-5M8 13l8 5"/></svg><div><b id="sR">0</b><span>Records</span></div></div>
+<button class="stat" id="coverage" style="display:none" type="button" title="Show ungrouped records" aria-controls="tools" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg><div><b id="sC">0%</b><span>In events</span></div></button>
+<div class="tl" id="tl" title="Drag to pick a date"><span class="date" id="date"></span><div class="bars" id="bars"></div></div>
+</div></div>
+</div>
+<script src="archive.js?v=merge2"></script><script src="increment-data.js?v=inc-12"></script><script src="increment-merge.js?v=inc-13"></script><script src="memory.js?v=plain-lines-3"></script><script src="scene.js?v=entry-current-10"></script><script src="controls.js?v=entry-hold-12"></script><script src="increment.js?v=branch-current-7"></script><script src="people-data.js?v=people-1"></script><script src="people.js?v=people-2"></script><script>
+// Opened inside the Between product: show Back, which asks the product page to close this view.
+if(window.parent!==window){const b=document.getElementById('backToBetween');b.hidden=false;// Going back also puts the map back to how it opens (Northgate in the middle, no panel, no walk-through), so the next
+// visit starts fresh; the text size chosen with A− / A+ is kept.
+b.onclick=()=>{window.parent.postMessage({type:'between-memory-back'},location.origin);
+  setTimeout(()=>{if(window.incLeave)incLeave();document.getElementById('tool-home').click();},60);};}
+</script><script>
+// Text size of the two side panels (a project's page, the new record's steps), for presenting: A− and A+ step through
+// a few sizes; the choice is kept in this browser.
+(() => { const sizes = [1, 1.15, 1.3, 1.5, 1.75]; let at = 0;
+  try { at = Math.max(0, sizes.indexOf(+localStorage.getItem('wiki-text-size'))); } catch (e) {}
+  const down = document.getElementById('textSmaller'), up = document.getElementById('textLarger');
+  const set = (i) => { at = Math.max(0, Math.min(sizes.length - 1, i)); document.documentElement.style.setProperty('--read', sizes[at]);
+    down.disabled = at === 0; up.disabled = at === sizes.length - 1; try { localStorage.setItem('wiki-text-size', sizes[at]); } catch (e) {} };
+  down.onclick = () => set(at - 1); up.onclick = () => set(at + 1); set(at); })();
+</script></body></html>
