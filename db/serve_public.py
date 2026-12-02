@@ -18,8 +18,10 @@ import http.client
 import json
 import mimetypes
 import os
+import socket
 import subprocess
 import sys
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -396,6 +398,12 @@ def main():
         raise SystemExit(f"No user archives in {USERS}")
     for user in users():                                  # hash every archive once, before the first request
         version(USERS / user / "archive.json")
+    for _ in range(300):                                  # take no request before the release server answers:
+        try:                                              # a new instance would otherwise send 503 for its first seconds
+            socket.create_connection(("127.0.0.1", RELEASE_PORT), timeout=1).close()
+            break
+        except OSError:
+            time.sleep(0.1)
     print(f"Between listening on {port} ({', '.join(users())})", flush=True)
     ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
 
