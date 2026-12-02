@@ -50,6 +50,7 @@ LOADING = "Opening Grace\\2019s work world"      # CSS text in between.html, sho
 _versions = {}
 _data_cache = {}
 _orb_cache = {}
+_api_cache = {}
 
 
 def first_name(user):
@@ -60,6 +61,9 @@ def first_name(user):
 
 def version(path):
     key = (path, path.stat().st_mtime_ns)
+    stored = Path(str(path) + ".version")                 # written when the image is built
+    if key not in _versions and stored.is_file():
+        _versions[key] = stored.read_text().strip()
     if key not in _versions:
         _versions[key] = subprocess.run(["node", "-e", HASH_JS, str(path)], check=True, capture_output=True,
                                         text=True).stdout
@@ -195,8 +199,15 @@ def company_data(on, archive=False):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def send(self, status, body, kind="text/plain; charset=utf-8", packed=None):
-        """`packed` is the same body already gzipped (a .gz file beside the file); other text is packed here."""
+    def send(self, status, body, kind="text/plain; charset=utf-8", packed=None, tag=None, links=None):
+        """`packed` is the same body already gzipped (a .gz file beside the file); other text is packed here.
+        `tag` is the ETag of a file: the browser keeps the file for ten minutes and then asks whether it changed."""
+        if tag and status == 200 and tag in (self.headers.get("If-None-Match") or ""):
+            self.send_response(304)
+            self.send_header("ETag", tag)
+            self.send_header("Cache-Control", "public, max-age=600")
+            self.end_headers()
+            return
         if "gzip" in (self.headers.get("Accept-Encoding") or "") and status == 200:
             if packed is None and len(body) > 2048 and kind.split("/")[0] in ("text", "application"):
                 packed = gzip.compress(body, 5)
@@ -209,23 +220,29 @@ class Handler(BaseHTTPRequestHandler):
             body = packed
             self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Cache-Control", "public, max-age=600" if tag else "no-cache")
+        if tag:
+            self.send_header("ETag", tag)
+        if links:
+            self.send_header("Link", links)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "SAMEORIGIN")
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(body)
 
-    def file(self, path):
+    def file(self, path, links=None):
         if not path.is_file():
             return self.send(404, b"Not found")
         kind = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
         if kind.startswith("text/") or kind in ("application/json", "application/javascript"):
             kind += "; charset=utf-8"
+        st = path.stat()
+        tag = None if path.suffix == ".html" else f'W/"{st.st_mtime_ns:x}-{st.st_size:x}"'   # pages are always asked for
         packed = Path(str(path) + ".gz")
         if packed.is_file() and "gzip" in (self.headers.get("Accept-Encoding") or ""):
-            return self.send(200, b"", kind, packed.read_bytes())
-        self.send(200, path.read_bytes(), kind)
+            return self.send(200, b"", kind, packed.read_bytes(), tag, links)
+        self.send(200, path.read_bytes(), kind, None, tag, links)
 
     def redirect(self, to):
         self.send_response(302)
@@ -315,7 +332,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(404, b"Not found")
             if not url.endswith("/"):
                 return self.redirect(f"/{base}/?" + urlsplit(self.path).query)
-            return self.file(page / "index.html")
+            scripts = sorted(f for f in files if f.endswith(".js")) + sorted(f for f in SHARED if f.endswith(".js"))
+            return self.file(page / "index.html", ", ".join(f"</{base}/{f}>; rel=modulepreload" for f in scripts))
         rel = "/".join(parts)
         if parts[0] == "api":
             try:
@@ -341,10 +359,16 @@ class Handler(BaseHTTPRequestHandler):
         return end if value is None else ca._date({"day": value}, "day")
 
     def api(self, parts, archive=False):
-        if parts == ["data"]:
-            return self.send(200, company_data(self.query_day(), archive).encode(), "application/json; charset=utf-8")
-        if parts == ["access"]:
-            return self.json(200, access_data(self.query_day()))
+        if parts in (["data"], ["access"]):
+            key = (parts[0], archive, self.query_day())
+            if key not in _api_cache:
+                if len(_api_cache) > 800:                 # more than two years of days: start again
+                    _api_cache.clear()
+                body = (company_data(key[2], archive) if parts == ["data"] else
+                        json.dumps(access_data(key[2]), ensure_ascii=False)).encode()
+                _api_cache[key] = (body, gzip.compress(body, 6))
+            body, packed = _api_cache[key]
+            return self.send(200, body, "application/json; charset=utf-8", packed)
         if parts == ["exports"]:
             return self.json(200, {})
         self.json(404, {"error": "No such endpoint"})

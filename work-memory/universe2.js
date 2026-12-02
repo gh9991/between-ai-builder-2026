@@ -67,7 +67,7 @@ const ANGLE = {};
 {const by = {};for (const p of DATA.people) if (p.id !== PERSONA_ID) (by[PRIMARY[p.id]] ||= []).push(p.id);
   for (const [pid, ids] of Object.entries(by)) ids.forEach((id, i) => {ANGLE[id] = (SECTOR[pid] ?? 0) + (i - (ids.length - 1) / 2) * .38;});}
 
-let showHistoricalPeople = false,historicalPeople = new Set();
+let showHistoricalPeople = true,historicalPeople = new Set();
 // Show / hide filters (left panel, like macOS Calendar's list): kinds of relationship and projects.
 const filters = createFilters(CONFIG.id);
 let groupCounts = {},filteredOut = 0;

@@ -194,7 +194,7 @@ function bind() {
   $('companyView').onclick = () => {pause();showCompany(true);};
   // Who is signed in; the chip leads back to the sign-in page (/u/), where another person can be chosen.
   const me = DATA.people.find((p) => p.id === PERSONA_ID);
-  if (location.pathname.startsWith('/u/') && me) {
+  if (me) {
     const chip = $('accountChip');
     chip.querySelector('i').textContent = me.name.split(/\s+/).map((x) => x[0]).join('').slice(0, 2).toUpperCase();
     chip.querySelector('span').textContent = me.name.split(/\s+/)[0];

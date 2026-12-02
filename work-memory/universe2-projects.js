@@ -10,13 +10,14 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 export function createUniverse2Projects({ scene, root, labels, onPerson, onFocus, peopleDisplay, onPeopleHistory, onProjectHistory, projectHidden = () => false, onProjectFilter }) {
   const objects = new Map(),hits = [];
-  let known = [],selected = null,fullHistory = false,network = true,projectMode = false,orgMode = false;
+  let known = [],selected = null,fullHistory = true,network = true,projectMode = false,orgMode = false;
   const sidebar = document.createElement('aside');
   sidebar.id = 'uv2ProjectSidebar';sidebar.className = 'uv2-projects uv-glass';sidebar.setAttribute('aria-label', 'Project list');
   const detail = document.createElement('section');
   detail.className = 'uv2-project-detail uv-glass';detail.hidden = true;detail.setAttribute('aria-label', 'Project details');
   root.append(sidebar, detail);
   const history = document.getElementById('uv2FullHistory');
+  history.checked = fullHistory; // the past is shown from the start; unticking leaves current projects and people
   // one switch for the past: finished or paused projects, and the people known only from them
   history.onchange = () => {fullHistory = history.checked;onPeopleHistory(fullHistory);close();refresh();onProjectHistory?.();};
   const visibleProjects = () => known.filter((p) => (fullHistory || p.active || p.id === selected) && !projectHidden(p.id)); // unticked projects leave the scene

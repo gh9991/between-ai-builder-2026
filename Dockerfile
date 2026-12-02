@@ -19,6 +19,8 @@ COPY memory-page/ ./memory-page/
 COPY data/ ./data/
 COPY work-memory/characters.js ./work-memory/characters.js
 COPY work-memory/vendor/three.module.js work-memory/vendor/three.core.js ./work-memory/vendor/
+# What the page loader calls the version of each archive: the hash of JSON.stringify(JSON.parse(file)).
+RUN for f in data/users/*/archive.json; do node -e "const fs=require('fs'),c=require('crypto');process.stdout.write(c.createHash('sha256').update(JSON.stringify(JSON.parse(fs.readFileSync(process.argv[1],'utf8')))).digest('hex'))" "$f" > "$f.version"; done
 RUN find . -type f \( -name '*.json' -o -name '*.js' -o -name '*.html' -o -name '*.css' \) -size +2k -exec gzip -k9 {} +
 WORKDIR /src
 
